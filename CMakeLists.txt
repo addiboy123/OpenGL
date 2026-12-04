@@ -7,12 +7,26 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(glfw3 REQUIRED)
+find_package(glad CONFIG REQUIRED)
 
-add_executable(opengl_app
-    src/main.cpp
-)
+#  Below is how to link the libraries to your executable manually one by one
+# add_executable(opengl_app
+#     src/main.cpp
+# )
 
-target_link_libraries(opengl_app
-    PRIVATE
-        glfw
-)
+# target_link_libraries(opengl_app PRIVATE glfw glad::glad)
+
+# Since we want separate executable for each file in src/, we us  a for loop
+
+file(GLOB SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/src/*.cpp")
+
+foreach(SOURCE ${SOURCES})
+
+    get_filename_component(EXECUTABLE_NAME ${SOURCE} NAME_WE)
+
+    add_executable(${EXECUTABLE_NAME} ${SOURCE})
+    target_link_libraries(${EXECUTABLE_NAME}
+        PRIVATE glfw glad::glad
+    )
+
+endforeach()

@@ -7,7 +7,10 @@ class OpenGL(ConanFile):
 
     settings = "os", "compiler", "build_type", "arch"
 
-    requires = "glfw/3.4"
+    requires = {
+        "glfw/3.4",
+        "glad/0.1.36",
+    }
 
     generators = "CMakeDeps", "CMakeToolchain"
 
