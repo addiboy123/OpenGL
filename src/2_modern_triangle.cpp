@@ -89,7 +89,7 @@ int main(void){
     glBufferData(GL_ARRAY_BUFFER,sizeof(positions), positions, GL_STATIC_DRAW);
 
     // Specifying the layout of the vertex data - Vertex Attribute
-    glVertexAttribPointer(0,2, GL_FLOAT,GL_FALSE,sizeof(float)*2, 0);
+    glVertexAttribPointer(0,2, GL_FLOAT,GL_FALSE,sizeof(float)*2, 0); //index,count of points in an attribute,type,normalized, sride-size of a vertex, offset- distance of an attribute from start of a vertex.
     glEnableVertexAttribArray(0);
 
     // Creating Shader
