@@ -18,13 +18,35 @@ find_package(glad CONFIG REQUIRED)
 
 # Since we want separate executable for each file in src/, we us  a for loop
 
+
+# GLM
+# glm is header only library and hence doesn't trequire any compilation
+add_library(glm INTERFACE)
+
+target_include_directories(glm
+    INTERFACE
+        ${PROJECT_SOURCE_DIR}/vendor/glm
+)
+
+# stb_image
+add_library(stb_image STATIC
+    vendor/stb_image/stb_image.cpp
+)
+
+target_include_directories(stb_image
+    PUBLIC
+        ${PROJECT_SOURCE_DIR}/vendor/stb_image
+)
+
+
+# Project files
 file(GLOB SOURCES CONFIGURE_DEPENDS
     "${PROJECT_SOURCE_DIR}/library/src/*.cpp"
 )
 
 add_library(opengl_tutorial ${SOURCES})
 target_include_directories(opengl_tutorial PUBLIC ${PROJECT_SOURCE_DIR}/library/include)
-target_link_libraries(opengl_tutorial PUBLIC glfw glad::glad)
+target_link_libraries(opengl_tutorial PUBLIC glm stb_image glfw glad::glad)
 
 file(GLOB SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/src/*.cpp")
 

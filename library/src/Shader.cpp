@@ -31,12 +31,28 @@ void Shader::Unbind() {
     glUseProgram(0);
 }
 
-void Shader::setUniform4f(const string& name, float v0, float v1, float v2, float v3) {
+void Shader::setUniform1i(const string &name, int value){
+    int location= this->getUniformLocation(name);
+    glUniform1i(location,value);
+}
+
+void Shader::setUniform1f(const string &name, float value){
+    int location= this->getUniformLocation(name);
+    glUniform1f(location,value);
+}
+
+void Shader::setUniform4f(const string &name, float v0, float v1, float v2, float v3)
+{
     int location= this->getUniformLocation(name);
     glUniform4f(location,v0,v1,v2,v3);
 }
 
-unsigned int Shader::getUniformLocation(const string &name){
+void Shader::setUniformMat4f(const string &name, const glm::mat4 &matrix){
+    int location= this->getUniformLocation(name);
+    glUniformMatrix4fv(location,1,GL_FALSE, &matrix[0][0]);
+}
+
+int Shader::getUniformLocation(const string &name){
     if(m_UniformLocationCache.find(name)!=m_UniformLocationCache.end()) return m_UniformLocationCache[name];
     int location= glGetUniformLocation(m_RenderedId,name.c_str());
     if(location==-1) cout<< "Warning: uniform '"<< name<<"' doesn't exist!"<<endl;

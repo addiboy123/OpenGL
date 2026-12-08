@@ -1,5 +1,7 @@
 #include <iostream>
 #include <unordered_map>
+#include "glm.hpp"
+#include "gtc/matrix_transform.hpp"
 using namespace std;
 
 struct ShaderProgramSource{
@@ -20,10 +22,13 @@ class Shader{
         void Unbind();
 
         // Set uniforms
+        void setUniform1i(const string& name, int value);
+        void setUniform1f(const string& name, float value);
         void setUniform4f(const string& name, float v0, float v1, float v2, float v3);
+        void setUniformMat4f(const string& name, const glm::mat4& matrix);
     
     private:
-        unsigned int getUniformLocation(const string& name);
+        int getUniformLocation(const string& name);
         unsigned int CompileShader(unsigned int type, const string &source);
         unsigned int CreateShader(const string &vertexShader, const string &fragmentShader);
         ShaderProgramSource ParseShader(const string &filePath);
