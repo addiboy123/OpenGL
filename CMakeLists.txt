@@ -38,6 +38,17 @@ target_include_directories(stb_image
         ${PROJECT_SOURCE_DIR}/vendor/stb_image
 )
 
+# imgui
+file(GLOB SOURCES CONFIGURE_DEPENDS
+    "${PROJECT_SOURCE_DIR}/vendor/imgui/*.cpp"
+)
+add_library(imgui ${SOURCES})
+
+target_include_directories(imgui
+    PUBLIC
+        ${PROJECT_SOURCE_DIR}/vendor/imgui
+)
+target_link_libraries(imgui PUBLIC glfw)
 
 # Project files
 file(GLOB SOURCES CONFIGURE_DEPENDS
@@ -46,7 +57,7 @@ file(GLOB SOURCES CONFIGURE_DEPENDS
 
 add_library(opengl_tutorial ${SOURCES})
 target_include_directories(opengl_tutorial PUBLIC ${PROJECT_SOURCE_DIR}/library/include)
-target_link_libraries(opengl_tutorial PUBLIC glm stb_image glfw glad::glad)
+target_link_libraries(opengl_tutorial PUBLIC imgui glm stb_image glfw glad::glad)
 
 file(GLOB SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/src/*.cpp")
 

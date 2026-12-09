@@ -36,11 +36,7 @@ int main(void){
         0,1,3 
     };
 
-
-    // Projection Matrix- Used to project a vector to a subspace
-    
-    glm::mat4 proj= glm::ortho(-2.0f,2.0f,-1.5f,1.5f,-1.0f,1.0f);
-
+    // Blending :- how to merge colors when one obj is transparent or translucent
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
 
@@ -58,7 +54,6 @@ int main(void){
     texture.Bind();
     // Create an uniform to tell shader which texture slot to sample from (in this case 0 as that is the default value)
     shader.setUniform1i("u_Texture",0);
-    shader.setUniformMat4f("u_MVP", proj);
 
     float r=0.4f;
     float increment= 0.05f;
