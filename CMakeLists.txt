@@ -12,5 +12,7 @@ find_package(glad CONFIG REQUIRED)
 
 add_subdirectory(vendor)
 add_subdirectory(library)
+add_subdirectory(tests)
+
 add_subdirectory(tut_src)
 add_subdirectory(tut_src_part_2)

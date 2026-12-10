@@ -8,7 +8,7 @@ foreach(SOURCE ${SOURCES})
 
     add_executable(${EXECUTABLE_NAME} ${SOURCE})
     target_link_libraries(${EXECUTABLE_NAME}
-        PRIVATE  opengl_tutorial
+        PRIVATE  opengl_tutorial tests
     )
 
 endforeach()
